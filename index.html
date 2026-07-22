@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congrats, you won! Click to claim your Prize</title>
+    <!-- Links to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- CONFFETI CONTAINER -->
+    <div id="confetti-container"></div>
+
+    <!-- SCENE 1: INVITATION -->
+    <div id="scene-card" class="scene active">
+        <div class="card-container" id="invite-card">
+            <div class="card">
+                <div class="card-symbols" id="symbols">○ △ □</div>
+                <div class="card-text" id="invite-msg">
+                    Hey Twin!<br>YOU ARE INVITED<br>TO PLAY.<br><br>SURVIVE TO GET<br>YOUR PRIZE.
+                </div>
+            </div>
+        </div>
+        <div class="hint" id="card-hint">CLICK THE CARD</div>
+    </div>
+
+    <!-- PUZZLE SCREEN -->
+    <div id="scene-puzzle" class="scene">
+        <h2 style="color:var(--teal); margin-bottom: 20px; font-size: 20px;">PUZZLE PIECES</h2>
+        <div class="puzzle-board">
+            <div class="puzzle-piece" id="piece-1">7</div>
+            <div class="puzzle-piece" id="piece-2">3</div>
+            <div class="puzzle-piece" id="piece-3">0</div>
+            <div class="puzzle-piece" id="piece-4">0</div>
+            <div class="puzzle-piece" id="piece-5">5</div>
+        </div>
+        <button class="pixel-btn" id="next-game-btn">START GAME 1</button>
+    </div>
+
+    <!-- GAME 1: CATCH BULBASAUR -->
+    <div id="scene-game-1" class="scene">
+        <p class="title-sm">GAME 1: CATCH BULBASAUR</p>
+        <p style="font-size: 10px; color: var(--gold); margin-bottom: 15px;">CLICK THE WILD BULBASAUR 5 TIMES!</p>
+        <div class="game-hud" style="justify-content: space-between; width: 340px;">
+            <div id="bulba-score" style="font-size: 12px; color: var(--green);">SCORE: 0/5</div>
+            <div id="bulba-timer" style="font-size: 12px; color: var(--teal);">TIME: 12</div>
+        </div>
+        <div class="bulba-board" id="bulba-board">
+            <div class="bulbasaur" id="bulbasaur">
+                <img src="bulbasaur-removebg-preview.png" alt="Bulbasaur" class="bulba-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 2: DALGONA -->
+    <div id="scene-game-2" class="scene">
+        <p class="title-sm">GAME 2: DALGONA</p>
+        <p style="font-size: 10px; color: var(--gold); margin-bottom: 15px;">CARVE THE STAR BEFORE TIME RUNS OUT!</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="dalgona-progress"></div>
+        </div>
+        
+        <div class="dalgona-tin">
+            <div class="dalgona-cookie" id="dalgona-cookie">
+                <div class="crack" id="dalgona-crack"></div>
+                <div class="dalgona-shape" id="dalgona-star">★</div>
+            </div>
+        </div>
+        
+        <p id="dalgona-timer-display" style="font-size: 14px; color: var(--teal);">TIME: 10</p>
+    </div>
+
+   <!-- GAME 3: SEGREGATE THE POISON -->
+    <div id="scene-game-3" class="scene">
+        <p class="title-sm">GAME 3: SEGREGATE THE POISON</p>
+        <p style="font-size: 10px; color: var(--gold); margin-bottom: 10px;">SORT MEDICINE (LEFT) VS POISON (RIGHT) 5 TIMES!</p>
+        <div class="game-hud" style="justify-content: space-between; width: 340px;">
+            <div id="poison-score" style="font-size: 12px; color: var(--green);">SORTED: 0/5</div>
+            <div id="poison-timer" style="font-size: 12px; color: var(--teal);">TIME: 15</div>
+        </div>
+        
+        <div class="poison-board" id="poison-board">
+            <div class="item-container" id="current-item">🌿</div>
+        </div>
+        
+        <div class="poison-actions">
+            <button class="pixel-btn" id="btn-med" style="background-color: var(--teal); color: var(--dark);">🌿 MEDICINE</button>
+            <button class="pixel-btn" id="btn-poi" style="background-color: var(--red);">☠️ POISON</button>
+        </div>
+    </div>
+
+    <!-- GAME 4: CRYPTO TRADING -->
+    <div id="scene-game-4" class="scene">
+        <p class="title-sm">GAME 4: CRYPTO TRADING</p>
+        <p style="font-size: 10px; color: var(--gold); margin-bottom: 15px; line-height: 1.5;">BUY LOW, SELL HIGH!<br>REACH $500 TO PASS.</p>
+        <p id="crypto-timer-display" style="font-size: 14px; color: var(--teal); margin-bottom: 20px;">TIME: 60</p>
+        
+        <div class="crypto-board">
+            <div class="crypto-price-display">
+                SQUID COIN: $<span id="crypto-price">50</span>
+            </div>
+            
+            <div class="crypto-inventory">
+                <div>FUNDS: $<span id="crypto-funds" style="color: var(--gold);">100</span></div>
+                <div>COINS: <span id="crypto-coins" style="color: var(--pink);">0</span></div>
+            </div>
+            
+            <div class="crypto-actions">
+                <button class="pixel-btn" id="btn-buy" style="background-color: var(--teal); color: var(--dark);">BUY</button>
+                <button class="pixel-btn" id="btn-sell">SELL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 5: BLOW OUT THE CANDLES -->
+    <div id="scene-game-5" class="scene">
+        <p class="title-sm">GAME 5: CLEAR THE AIR</p>
+        <p style="font-size: 10px; color: var(--gold); margin-bottom: 15px; line-height: 1.5;">BLOW OUT (CLICK) 8 CANDLES<br>BEFORE TIME RUNS OUT!</p>
+        <div class="game-hud" style="justify-content: space-between; width: 340px;">
+            <div id="candle-score" style="font-size: 12px; color: var(--green);">EXTINGUISHED: 0/8</div>
+            <div id="candle-timer" style="font-size: 12px; color: var(--teal);">TIME: 20</div>
+        </div>
+        
+        <div class="candle-board" id="candle-board">
+            <!-- Candles spawned dynamically via JS -->
+        </div>
+    </div>
+
+    <!-- THE GIFT -->
+    <div id="scene-gift" class="scene">
+        <h2 style="color:var(--teal); margin-bottom: 10px; font-size: 20px; text-shadow: 3px 3px 0 var(--dark2);">PUZZLE COMPLETE!</h2>
+        <div class="gift-container" id="gift-wrapper">
+            <div class="gift-lid">
+                <div class="ribbon-vertical"></div>
+            </div>
+            <div class="gift-box">
+                <div class="ribbon-horizontal"></div>
+                <div class="ribbon-vertical"></div>
+            </div>
+        </div>
+        <div class="hint">CLICK TO OPEN</div>
+    </div>
+
+   <!-- LETTER & FINAL REVEAL -->
+    <div id="scene-letter" class="scene">
+        <div class="hanging-wrapper">
+            <div class="wire"></div>
+            <div class="pig-container">
+                <div class="pig-ear"></div>
+                <div class="pig-body">
+                    <div class="cash-bundle" style="bottom: 5px; left: 15px; transform: rotate(15deg);"></div>
+                    <div class="cash-bundle" style="bottom: 10px; left: 45px; transform: rotate(-10deg);"></div>
+                    <div class="cash-bundle" style="bottom: 5px; left: 80px; transform: rotate(5deg);"></div>
+                    <div class="cash-bundle" style="bottom: 25px; left: 10px; transform: rotate(45deg);"></div>
+                    <div class="cash-bundle" style="bottom: 30px; left: 45px; transform: rotate(-25deg);"></div>
+                    <div class="cash-bundle" style="bottom: 25px; left: 75px; transform: rotate(15deg);"></div>
+                    <div class="glass-shine"></div>
+                </div>
+                <div class="pig-snout"></div>
+                <div class="coin-slot"></div>
+                <div class="cash-bundle" style="top: -10px; left: 55px; transform: rotate(80deg); z-index: 0;"></div>
+            </div>
+        </div>
+
+        <!-- 3D FLIP CONTAINER -->
+        <div class="flip-card-container" id="flip-container">
+            <button class="card-x-btn" id="card-x-btn" aria-label="Close card">X</button>
+            <div class="flip-card-inner" id="card-inner">
+                
+                <!-- FRONT OF THE CARD (Picture only) -->
+                <div class="letter flip-front">
+                    <img src="Untitled design (1).png" alt="Untitled design" class="front-art">
+                </div>
+
+                <!-- BACK OF THE CARD (Message only) -->
+                <div class="letter flip-back">
+                    <h1>HAPPY BIRTHDAY BOII!</h1>
+                    <p class="custom-msg"> Congratulations, you survived, won the game and prove your skills. Well done, dear heart. My heart swelleth with pride for thee, mi' Lord! 🪻</p>
+                    <div class="cake">
+                        <div class="candle-container"><div class="flame"></div><div class="candle"></div></div>
+                        <div class="pochacco-wrapper">
+                            <div class="pochacco-head"><div class="pochacco-eye left"></div><div class="pochacco-eye right"></div><div class="pochacco-nose"></div></div>
+                            <div class="pochacco-ear left"></div><div class="pochacco-ear right"></div>
+                            <div class="pochacco-paw left"></div><div class="pochacco-paw right"></div>
+                        </div>
+                        <div class="tier-top"></div>
+                        <div class="tier-mid"><div class="drip drip1"></div><div class="drip drip3" style="left:50px;"></div><div class="drip drip2" style="left:95px;"></div></div>
+                        <div class="tier-bottom"><div class="drip drip2" style="left:15px;"></div><div class="drip drip4" style="left:60px;"></div><div class="drip drip1" style="left:110px;"></div></div>
+                    </div>
+                    <img src="download-removebg-preview.png" alt="Decorative side image" class="card-side-art">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ELIMINATED SCREEN -->
+    <div id="scene-eliminated" class="scene">
+        <h1>OOPS!<br><br>YOU JUST GOT<br>ELIMINATED.</h1>
+        <p>REFRESH PAGE TO RESTART</p>
+    </div>
+
+    <!-- Links to your JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
